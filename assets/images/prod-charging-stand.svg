@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <radialGradient id="stBg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#070b14"/>
+    </radialGradient>
+    <linearGradient id="alu" x1="200" y1="200" x2="600" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#stBg)"/>
+  <circle cx="400" cy="380" r="245" fill="#3b82f6" opacity="0.08"/>
+  <!-- Base Pad (Earbuds Zone) -->
+  <ellipse cx="400" cy="590" rx="195" ry="44" fill="#0f172a" stroke="#475569" stroke-width="2.5"/>
+  <ellipse cx="400" cy="586" rx="125" ry="24" fill="#020617" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="2"/>
+  <!-- Stand Neck -->
+  <path d="M372 560 L388 300 L422 300 L432 560 Z" fill="url(#alu)"/>
+  <!-- Watch Charging Arm -->
+  <rect x="415" y="340" width="130" height="22" rx="11" fill="#334155"/>
+  <circle cx="545" cy="351" r="46" fill="#0f172a" stroke="#64748b" stroke-width="3"/>
+  <circle cx="545" cy="351" r="26" fill="#020617" stroke="#38bdf8" stroke-width="2"/>
+  <!-- Phone MagSafe Tilt Pad -->
+  <g transform="rotate(-12 375 265)">
+    <rect x="285" y="155" width="180" height="220" rx="28" fill="url(#alu)" stroke="#94a3b8" stroke-opacity="0.4" stroke-width="2"/>
+    <rect x="298" y="168" width="154" height="194" rx="20" fill="#090d16"/>
+    <circle cx="375" cy="255" r="52" stroke="#22d3ee" stroke-width="8"/>
+    <rect x="370" y="318" width="10" height="22" rx="5" fill="#22d3ee"/>
+  </g>
+</svg>

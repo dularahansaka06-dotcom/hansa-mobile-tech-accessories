@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact, Locations &amp; FAQ — ApexCell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <div id="apex-navbar"></div>
+
+  <!-- Header -->
+  <section class="hero-glow bg-tech-grid text-white py-14 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
+      <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-bold uppercase tracking-wider">Lab Support &amp; Locations</span>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold">Get in Touch With Our Technicians</h1>
+      <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">Questions on custom logic-board quotes, bulk corporate accessories, or warranty claims? Message our bench directly.</p>
+    </div>
+  </section>
+
+  <!-- Contact Form & Lab Cards -->
+  <section class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <!-- Info Column -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="rounded-2xl bg-slate-950 text-white p-6 space-y-4 border border-slate-800">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono-tech text-cyan-400">FLAGSHIP LAB // 01</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-bold">OPEN NOW</span>
+          </div>
+          <h3 class="font-display text-xl font-bold">Downtown Silicon Blvd Lab</h3>
+          <p class="text-sm text-slate-400">420 Silicon Blvd, Suite 104, Downtown Tech District</p>
+          <div class="text-xs text-slate-300 space-y-1 pt-2 border-t border-slate-800">
+            <div>Mon – Sat: 9:00 AM – 8:00 PM</div>
+            <div>Sunday: 10:00 AM – 6:00 PM</div>
+            <div class="pt-1 font-mono-tech text-cyan-400">+1 (800) 555-0194 • lab@apexcell.tech</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-slate-200 p-6 space-y-3 shadow-sm">
+          <span class="text-xs font-mono-tech text-cyan-600 font-bold">EXPRESS KIOSK // 02</span>
+          <h3 class="font-display text-lg font-bold text-slate-950">TechSquare Express Drop-Off</h3>
+          <p class="text-sm text-slate-600">88 Innovation Plaza, Ground Level Kiosk B</p>
+          <p class="text-xs text-slate-500">Same-day screen &amp; battery swaps + full MagSafe &amp; GaN accessory bar.</p>
+        </div>
+
+        <div class="rounded-2xl bg-cyan-50 border border-cyan-200 p-5 flex items-center justify-between gap-4">
+          <div>
+            <div class="font-display font-bold text-slate-950 text-sm">Already dropped off your phone?</div>
+            <div class="text-xs text-slate-600">Check live bench progress anytime.</div>
+          </div>
+          <a href="track.html" class="px-4 py-2 rounded-xl bg-slate-950 text-white text-xs font-bold shrink-0">Track Ticket &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="lg:col-span-7">
+        <div class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <h2 class="font-display text-2xl font-bold text-slate-950 mb-2">Send a Message or Custom Quote Request</h2>
+          <p class="text-sm text-slate-500 mb-6">Average response time during lab hours is under 15 minutes.</p>
+
+          <form id="contact-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Full Name</label>
+                <input required type="text" placeholder="Your name" class="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:border-cyan-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Email or Phone</label>
+                <input required type="text" placeholder="you@example.com" class="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:border-cyan-500" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Topic</label>
+              <select class="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:border-cyan-500">
+                <option>Repair Quote / Micro-Soldering Inquiry</option>
+                <option>Accessory Order / Compatibility Question</option>
+                <option>12-Month Warranty Claim</option>
+                <option>Wholesale / Corporate Fleet Account</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Message</label>
+              <textarea required rows="4" placeholder="Tell us your device model, issue, or order question..." class="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:border-cyan-500"></textarea>
+            </div>
+            <button type="submit" class="px-7 py-3.5 rounded-xl bg-slate-950 hover:bg-cyan-500 text-white hover:text-slate-950 font-bold text-sm transition">
+              Send Message &rarr;
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section class="py-16 bg-white border-t border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-cyan-600">Knowledge Base</span>
+        <h2 class="font-display text-3xl font-bold text-slate-950 mt-2">Frequently Asked Questions</h2>
+      </div>
+      <div id="faq-accordion" class="space-y-3"></div>
+    </div>
+  </section>
+
+  <div id="apex-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.APEX_APP.initPage('contact');
+
+      document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.target.reset();
+        window.APEX_APP.showToast('Message received! A technician will reply shortly.', 'success');
+      });
+
+      const faqEl = document.getElementById('faq-accordion');
+      faqEl.innerHTML = window.APEX_DATA.faqs
+        .map(
+          (item, i) => `
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden">
+          <button type="button" onclick="toggleFaq(${i})" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-slate-950 text-sm sm:text-base hover:bg-slate-100/70 transition">
+            <span>${item.q}</span>
+            <span id="faq-icon-${i}" class="text-cyan-600 text-lg font-mono-tech transition-transform">+</span>
+          </button>
+          <div id="faq-body-${i}" class="${i === 0 ? '' : 'hidden'} px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+            ${item.a}
+          </div>
+        </div>
+      `
+        )
+        .join('');
+
+      document.getElementById('faq-icon-0').textContent = '−';
+
+      window.toggleFaq = function (idx) {
+        const body = document.getElementById(`faq-body-${idx}`);
+        const icon = document.getElementById(`faq-icon-${idx}`);
+        const isHidden = body.classList.contains('hidden');
+        body.classList.toggle('hidden', !isHidden);
+        icon.textContent = isHidden ? '−' : '+';
+      };
+    });
+  </script>
+</body>
+</html>

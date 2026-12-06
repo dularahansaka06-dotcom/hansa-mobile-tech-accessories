@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Accessories Store — ApexCell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <div id="apex-navbar"></div>
+
+  <!-- Store Banner -->
+  <section class="hero-glow bg-tech-grid text-white py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="space-y-3 max-w-2xl">
+        <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-bold uppercase tracking-wider">Lab-Tested Gear</span>
+        <h1 class="font-display text-3xl sm:text-5xl font-bold">Flagship Mobile Accessories</h1>
+        <p class="text-slate-300 text-sm sm:text-base">
+          Aerospace aramid MagSafe armor, 100W GaN III bricks, Qi2 wireless hubs, and studio ANC audio. Free express shipping on orders over $50.
+        </p>
+      </div>
+      <div class="text-xs font-mono-tech text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 px-4 py-2.5 rounded-xl shrink-0">
+        CODE: <strong>APEX10</strong> FOR 10% OFF
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Layout -->
+  <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Sidebar Filters -->
+      <aside class="lg:col-span-3 space-y-6">
+        <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-6 sticky top-24 shadow-sm">
+          <!-- Search -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Filter by Keyword</label>
+            <input id="shop-search" type="text" placeholder="Search cases, GaN, Qi2..." class="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:border-cyan-500" />
+          </div>
+
+          <!-- Categories -->
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Categories</div>
+            <div id="shop-cat-list" class="space-y-1"></div>
+          </div>
+
+          <!-- Max Price -->
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+              <span>Max Price</span>
+              <span id="shop-price-label" class="text-cyan-600 font-mono-tech">$200</span>
+            </div>
+            <input id="shop-price-range" type="range" min="25" max="200" step="5" value="200" class="w-full apex-range" />
+          </div>
+
+          <button id="shop-reset-btn" type="button" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">
+            Reset All Filters
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Products Area -->
+      <div class="lg:col-span-9 space-y-6">
+        <!-- Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-white border border-slate-200 rounded-2xl px-5 py-3.5 shadow-sm">
+          <div class="text-sm text-slate-600">
+            Showing <strong id="shop-count" class="text-slate-950">0</strong> precision accessories
+          </div>
+          <div class="flex items-center gap-2.5">
+            <label for="shop-sort" class="text-xs font-semibold text-slate-500">Sort by:</label>
+            <select id="shop-sort" class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-cyan-500">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="apex-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.APEX_APP.initPage('shop');
+
+      const params = new URLSearchParams(window.location.search);
+      let activeCat = params.get('cat') || 'all';
+      let searchQuery = '';
+      let maxPrice = 200;
+      let sortBy = 'featured';
+
+      const catListEl = document.getElementById('shop-cat-list');
+      const searchEl = document.getElementById('shop-search');
+      const rangeEl = document.getElementById('shop-price-range');
+      const priceLabelEl = document.getElementById('shop-price-label');
+      const sortEl = document.getElementById('shop-sort');
+      const gridEl = document.getElementById('shop-grid');
+      const countEl = document.getElementById('shop-count');
+
+      function renderCatList() {
+        catListEl.innerHTML = window.APEX_DATA.categories
+          .map((c) => {
+            const count =
+              c.id === 'all'
+                ? window.APEX_DATA.products.length
+                : window.APEX_DATA.products.filter((p) => p.category === c.id).length;
+            const active = c.id === activeCat;
+            return `
+              <button type="button" onclick="setShopCat('${c.id}')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition ${
+              active ? 'bg-slate-950 text-white' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+            }">
+                <span>${c.label}</span>
+                <span class="text-xs ${active ? 'text-cyan-400' : 'text-slate-400'}">${count}</span>
+              </button>
+            `;
+          })
+          .join('');
+      }
+
+      function renderProducts() {
+        let items = window.APEX_DATA.products.filter((p) => {
+          const catMatch = activeCat === 'all' || p.category === activeCat;
+          const priceMatch = p.price <= maxPrice;
+          const q = searchQuery.trim().toLowerCase();
+          const textMatch =
+            !q ||
+            p.name.toLowerCase().includes(q) ||
+            p.shortDesc.toLowerCase().includes(q) ||
+            p.categoryLabel.toLowerCase().includes(q);
+          return catMatch && priceMatch && textMatch;
+        });
+
+        if (sortBy === 'price-asc') items.sort((a, b) => a.price - b.price);
+        else if (sortBy === 'price-desc') items.sort((a, b) => b.price - a.price);
+        else if (sortBy === 'rating') items.sort((a, b) => b.rating - a.rating);
+
+        countEl.textContent = items.length;
+
+        if (!items.length) {
+          gridEl.innerHTML = `
+            <div class="col-span-full rounded-2xl bg-white border border-slate-200 p-12 text-center space-y-3">
+              <div class="font-display text-lg font-bold text-slate-900">No gear matches those filters</div>
+              <p class="text-sm text-slate-500">Try widening your price range or clearing the keyword filter.</p>
+            </div>
+          `;
+          return;
+        }
+
+        gridEl.innerHTML = items.map((p) => window.APEX_APP.buildProductCardHTML(p, false)).join('');
+      }
+
+      window.setShopCat = function (cat) {
+        activeCat = cat;
+        renderCatList();
+        renderProducts();
+      };
+
+      searchEl.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderProducts();
+      });
+
+      rangeEl.addEventListener('input', (e) => {
+        maxPrice = Number(e.target.value);
+        priceLabelEl.textContent = '$' + maxPrice;
+        renderProducts();
+      });
+
+      sortEl.addEventListener('change', (e) => {
+        sortBy = e.target.value;
+        renderProducts();
+      });
+
+      document.getElementById('shop-reset-btn').addEventListener('click', () => {
+        activeCat = 'all';
+        searchQuery = '';
+        maxPrice = 200;
+        sortBy = 'featured';
+        searchEl.value = '';
+        rangeEl.value = 200;
+        priceLabelEl.textContent = '$200';
+        sortEl.value = 'featured';
+        renderCatList();
+        renderProducts();
+      });
+
+      renderCatList();
+      renderProducts();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <radialGradient id="lgBg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#070b14"/>
+    </radialGradient>
+    <linearGradient id="titanRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="50%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <radialGradient id="lensGlass" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#lgBg)"/>
+  <circle cx="400" cy="400" r="240" fill="#06b6d4" opacity="0.08"/>
+  <!-- Camera Island Plate -->
+  <rect x="200" y="200" width="400" height="400" rx="76" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+  <!-- Lens 1 Top Left -->
+  <circle cx="315" cy="305" r="76" fill="url(#titanRing)"/>
+  <circle cx="315" cy="305" r="56" fill="url(#lensGlass)" stroke="#7dd3fc" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="298" cy="288" r="14" fill="#bae6fd" opacity="0.35"/>
+  <!-- Lens 2 Bottom Left -->
+  <circle cx="315" cy="495" r="76" fill="url(#titanRing)"/>
+  <circle cx="315" cy="495" r="56" fill="url(#lensGlass)" stroke="#7dd3fc" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="298" cy="478" r="14" fill="#bae6fd" opacity="0.35"/>
+  <!-- Lens 3 Middle Right -->
+  <circle cx="495" cy="400" r="76" fill="url(#titanRing)"/>
+  <circle cx="495" cy="400" r="56" fill="url(#lensGlass)" stroke="#7dd3fc" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="478" cy="383" r="14" fill="#bae6fd" opacity="0.35"/>
+  <!-- Flash Ring -->
+  <circle cx="495" cy="275" r="22" fill="#f8fafc" fill-opacity="0.8" stroke="#64748b" stroke-width="3"/>
+</svg>

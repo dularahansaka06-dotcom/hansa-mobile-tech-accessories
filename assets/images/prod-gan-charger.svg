@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </radialGradient>
+    <linearGradient id="bodyGrad" x1="220" y1="180" x2="580" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="45%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="sideGrad" x1="480" y1="200" x2="590" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="cyanGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <filter id="shadow" x="120" y="540" width="560" height="160">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="400" cy="370" r="240" fill="#06b6d4" opacity="0.08"/>
+  <ellipse cx="400" cy="610" rx="185" ry="34" fill="#000000" opacity="0.7" filter="url(#shadow)"/>
+  <!-- Foldable Prongs -->
+  <rect x="240" y="340" width="38" height="18" rx="4" fill="#94a3b8"/>
+  <rect x="240" y="422" width="38" height="18" rx="4" fill="#64748b"/>
+  <!-- Charger Side -->
+  <path d="M475 180 L548 205 C568 212 580 230 580 250 L580 550 C580 572 566 590 546 596 L475 618 Z" fill="url(#sideGrad)"/>
+  <!-- Main GaN Brick -->
+  <rect x="275" y="180" width="215" height="438" rx="34" fill="url(#bodyGrad)" stroke="#64748b" stroke-opacity="0.4" stroke-width="2"/>
+  <rect x="292" y="196" width="181" height="406" rx="26" fill="#0f172a" opacity="0.55"/>
+  <!-- Front Port Faceplate -->
+  <rect x="330" y="242" width="106" height="270" rx="22" fill="#070b14" stroke="#334155" stroke-width="2"/>
+  <!-- USB-C Port 1 (100W) -->
+  <rect x="355" y="280" width="56" height="20" rx="10" fill="#020617" stroke="#22d3ee" stroke-width="1.8"/>
+  <rect x="366" y="288" width="34" height="4" rx="2" fill="#38bdf8"/>
+  <!-- USB-C Port 2 -->
+  <rect x="355" y="342" width="56" height="20" rx="10" fill="#020617" stroke="#475569" stroke-width="1.5"/>
+  <rect x="366" y="350" width="34" height="4" rx="2" fill="#64748b"/>
+  <!-- USB-A Port 3 -->
+  <rect x="352" y="408" width="62" height="26" rx="5" fill="#020617" stroke="#475569" stroke-width="1.5"/>
+  <rect x="360" y="413" width="46" height="7" rx="2" fill="#0ea5e9" opacity="0.8"/>
+  <!-- Power LED Indicator -->
+  <circle cx="383" cy="478" r="5" fill="url(#cyanGlow)"/>
+  <circle cx="383" cy="478" r="12" fill="#22d3ee" opacity="0.22"/>
+  <!-- GaN Badge Mark -->
+  <rect x="342" y="546" width="82" height="26" rx="13" fill="#1e293b" stroke="#334155"/>
+  <text x="383" y="564" text-anchor="middle" fill="#cbd5e1" font-family="Arial, sans-serif" font-weight="700" font-size="13" letter-spacing="1.5">100W GaN</text>
+</svg>

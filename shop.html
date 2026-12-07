@@ -1,204 +1,44 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tech Accessories Store — ApexCell</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="assets/css/style.css" />
-</head>
-<body class="bg-slate-50 text-slate-900 antialiased">
-
-  <div id="apex-navbar"></div>
-
-  <!-- Store Banner -->
-  <section class="hero-glow bg-tech-grid text-white py-12 sm:py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
-      <div class="space-y-3 max-w-2xl">
-        <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-bold uppercase tracking-wider">Lab-Tested Gear</span>
-        <h1 class="font-display text-3xl sm:text-5xl font-bold">Flagship Mobile Accessories</h1>
-        <p class="text-slate-300 text-sm sm:text-base">
-          Aerospace aramid MagSafe armor, 100W GaN III bricks, Qi2 wireless hubs, and studio ANC audio. Free express shipping on orders over $50.
-        </p>
-      </div>
-      <div class="text-xs font-mono-tech text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 px-4 py-2.5 rounded-xl shrink-0">
-        CODE: <strong>APEX10</strong> FOR 10% OFF
-      </div>
-    </div>
-  </section>
-
-  <!-- Catalog Layout -->
-  <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-      <!-- Sidebar Filters -->
-      <aside class="lg:col-span-3 space-y-6">
-        <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-6 sticky top-24 shadow-sm">
-          <!-- Search -->
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Filter by Keyword</label>
-            <input id="shop-search" type="text" placeholder="Search cases, GaN, Qi2..." class="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:border-cyan-500" />
-          </div>
-
-          <!-- Categories -->
-          <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Categories</div>
-            <div id="shop-cat-list" class="space-y-1"></div>
-          </div>
-
-          <!-- Max Price -->
-          <div>
-            <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-              <span>Max Price</span>
-              <span id="shop-price-label" class="text-cyan-600 font-mono-tech">$200</span>
-            </div>
-            <input id="shop-price-range" type="range" min="25" max="200" step="5" value="200" class="w-full apex-range" />
-          </div>
-
-          <button id="shop-reset-btn" type="button" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">
-            Reset All Filters
-          </button>
-        </div>
-      </aside>
-
-      <!-- Main Products Area -->
-      <div class="lg:col-span-9 space-y-6">
-        <!-- Toolbar -->
-        <div class="flex flex-wrap items-center justify-between gap-4 bg-white border border-slate-200 rounded-2xl px-5 py-3.5 shadow-sm">
-          <div class="text-sm text-slate-600">
-            Showing <strong id="shop-count" class="text-slate-950">0</strong> precision accessories
-          </div>
-          <div class="flex items-center gap-2.5">
-            <label for="shop-sort" class="text-xs font-semibold text-slate-500">Sort by:</label>
-            <select id="shop-sort" class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-cyan-500">
-              <option value="featured">Featured</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-              <option value="rating">Top Rated</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Product Grid -->
-        <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"></div>
-      </div>
-    </div>
-  </section>
-
-  <div id="apex-footer"></div>
-
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/app.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      window.APEX_APP.initPage('shop');
-
-      const params = new URLSearchParams(window.location.search);
-      let activeCat = params.get('cat') || 'all';
-      let searchQuery = '';
-      let maxPrice = 200;
-      let sortBy = 'featured';
-
-      const catListEl = document.getElementById('shop-cat-list');
-      const searchEl = document.getElementById('shop-search');
-      const rangeEl = document.getElementById('shop-price-range');
-      const priceLabelEl = document.getElementById('shop-price-label');
-      const sortEl = document.getElementById('shop-sort');
-      const gridEl = document.getElementById('shop-grid');
-      const countEl = document.getElementById('shop-count');
-
-      function renderCatList() {
-        catListEl.innerHTML = window.APEX_DATA.categories
-          .map((c) => {
-            const count =
-              c.id === 'all'
-                ? window.APEX_DATA.products.length
-                : window.APEX_DATA.products.filter((p) => p.category === c.id).length;
-            const active = c.id === activeCat;
-            return `
-              <button type="button" onclick="setShopCat('${c.id}')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition ${
-              active ? 'bg-slate-950 text-white' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-            }">
-                <span>${c.label}</span>
-                <span class="text-xs ${active ? 'text-cyan-400' : 'text-slate-400'}">${count}</span>
-              </button>
-            `;
-          })
-          .join('');
-      }
-
-      function renderProducts() {
-        let items = window.APEX_DATA.products.filter((p) => {
-          const catMatch = activeCat === 'all' || p.category === activeCat;
-          const priceMatch = p.price <= maxPrice;
-          const q = searchQuery.trim().toLowerCase();
-          const textMatch =
-            !q ||
-            p.name.toLowerCase().includes(q) ||
-            p.shortDesc.toLowerCase().includes(q) ||
-            p.categoryLabel.toLowerCase().includes(q);
-          return catMatch && priceMatch && textMatch;
-        });
-
-        if (sortBy === 'price-asc') items.sort((a, b) => a.price - b.price);
-        else if (sortBy === 'price-desc') items.sort((a, b) => b.price - a.price);
-        else if (sortBy === 'rating') items.sort((a, b) => b.rating - a.rating);
-
-        countEl.textContent = items.length;
-
-        if (!items.length) {
-          gridEl.innerHTML = `
-            <div class="col-span-full rounded-2xl bg-white border border-slate-200 p-12 text-center space-y-3">
-              <div class="font-display text-lg font-bold text-slate-900">No gear matches those filters</div>
-              <p class="text-sm text-slate-500">Try widening your price range or clearing the keyword filter.</p>
-            </div>
-          `;
-          return;
-        }
-
-        gridEl.innerHTML = items.map((p) => window.APEX_APP.buildProductCardHTML(p, false)).join('');
-      }
-
-      window.setShopCat = function (cat) {
-        activeCat = cat;
-        renderCatList();
-        renderProducts();
-      };
-
-      searchEl.addEventListener('input', (e) => {
-        searchQuery = e.target.value;
-        renderProducts();
-      });
-
-      rangeEl.addEventListener('input', (e) => {
-        maxPrice = Number(e.target.value);
-        priceLabelEl.textContent = '$' + maxPrice;
-        renderProducts();
-      });
-
-      sortEl.addEventListener('change', (e) => {
-        sortBy = e.target.value;
-        renderProducts();
-      });
-
-      document.getElementById('shop-reset-btn').addEventListener('click', () => {
-        activeCat = 'all';
-        searchQuery = '';
-        maxPrice = 200;
-        sortBy = 'featured';
-        searchEl.value = '';
-        rangeEl.value = 200;
-        priceLabelEl.textContent = '$200';
-        sortEl.value = 'featured';
-        renderCatList();
-        renderProducts();
-      });
-
-      renderCatList();
-      renderProducts();
-    });
-  </script>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Shop mobile accessories at Hansa Mobile and Tech Accessories">
+<title>Shop | Hansa Mobile and Tech Accessories</title>
+<style>
+:root{--bg:#071321;--panel:#10243a;--cyan:#25d9e8;--text:#f3f8fc;--muted:#a9bdce;--line:#25445d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#071321,#0b1b2d);color:var(--text);font-family:Arial,sans-serif}
+.wrap{width:min(1160px,92%);margin:auto}header{padding:20px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:#071321;z-index:3}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.brand{font-weight:800;font-size:19px;color:white;text-decoration:none}.brand span{color:var(--cyan)}
+nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;font-size:14px}
+.hero{padding:48px 0 25px}.eyebrow,.tag{color:var(--cyan);font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(32px,5vw,50px);margin:10px 0}.hero p{color:var(--muted);line-height:1.7;max-width:650px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}.search{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;color:white;font-size:15px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 13px;border-radius:30px;cursor:pointer}.filter.active,.filter:hover{background:var(--cyan);color:#04131d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:10px 0 35px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden}.photo{height:195px;background:#0b1a2a}.photo img{width:100%;height:100%;object-fit:cover}.body{padding:16px}.card h3{margin:8px 0}.desc{color:var(--muted);font-size:13px;line-height:1.5;min-height:38px}.price{font-size:19px;font-weight:bold;margin:15px 0}.price small{font-size:12px;color:var(--muted);font-weight:normal}.btn{display:block;text-align:center;background:var(--cyan);color:#03131c;font-weight:bold;padding:12px;border-radius:10px;text-decoration:none}
+.note{border:1px solid var(--line);background:#0d2033;padding:17px;border-radius:14px;color:var(--muted);line-height:1.6;margin:10px 0 35px}.note strong{color:white}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}footer a{color:var(--cyan)}
+</style></head><body>
+<header><div class="wrap nav"><a class="brand" href="index.html">HANSA <span>MOBILE & TECH</span></a>
+<nav><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="repairs.html">Repairs</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+<main class="wrap"><section class="hero"><div class="eyebrow">Hansa Mobile and Tech Accessories</div>
+<h1>Find your tech essentials.</h1><p>Browse mobile accessories and message us on WhatsApp to confirm the available designs, phone compatibility and latest prices.</p>
+<div class="toolbar"><input class="search" id="search" placeholder="Search accessories..." type="search">
+<div class="filters"><button class="filter active" data-cat="all">All</button><button class="filter" data-cat="covers">Back Covers</button><button class="filter" data-cat="chargers">Chargers</button><button class="filter" data-cat="cables">Cables</button><button class="filter" data-cat="audio">Handsfree</button><button class="filter" data-cat="protection">Tempered Glass</button></div></div></section>
+<section class="grid" id="grid">
+<article class="card" data-cat="covers" data-name="back covers phone cases"><div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=900&q=80" alt="Mobile phone and accessories" onerror="this.src='https://placehold.co/600x450/10243a/25d9e8?text=Back+Covers'"></div><div class="body"><div class="tag">Back Covers</div><h3>Mobile Back Covers</h3><div class="desc">Different styles and designs for selected phone models.</div><div class="price">Rs. 400 <small>onwards</small></div><a class="btn order" href="#">Ask on WhatsApp</a></div></article>
+<article class="card" data-cat="chargers" data-name="mobile chargers adapter"><div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&q=80" alt="Mobile charger" onerror="this.src='https://placehold.co/600x450/10243a/25d9e8?text=Chargers'"></div><div class="body"><div class="tag">Chargers</div><h3>Mobile Chargers</h3><div class="desc">Charging adapters for compatible smartphones.</div><div class="price">Contact for price</div><a class="btn order" href="#">Ask on WhatsApp</a></div></article>
+<article class="card" data-cat="cables" data-name="usb type c data charging cables"><div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1615526675159-e248c3021d3f?auto=format&fit=crop&w=900&q=80" alt="USB cable" onerror="this.src='https://placehold.co/600x450/10243a/25d9e8?text=Cables'"></div><div class="body"><div class="tag">Cables</div><h3>USB & Type-C Cables</h3><div class="desc">Charging and data cables. Check connector type before ordering.</div><div class="price">Contact for price</div><a class="btn order" href="#">Ask on WhatsApp</a></div></article>
+<article class="card" data-cat="audio" data-name="handsfree earphones headphones"><div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80" alt="Audio accessories" onerror="this.src='https://placehold.co/600x450/10243a/25d9e8?text=Handsfree'"></div><div class="body"><div class="tag">Audio</div><h3>Handsfree & Earphones</h3><div class="desc">Wired and wireless audio accessories. Ask about available models.</div><div class="price">Contact for price</div><a class="btn order" href="#">Ask on WhatsApp</a></div></article>
+<article class="card" data-cat="protection" data-name="tempered glass screen protector"><div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=900&q=80" alt="Smartphone screen protection" onerror="this.src='https://placehold.co/600x450/10243a/25d9e8?text=Tempered+Glass'"></div><div class="body"><div class="tag">Screen Protection</div><h3>Tempered Glass</h3><div class="desc">Screen protection for selected smartphone models.</div><div class="price">Contact for price</div><a class="btn order" href="#">Ask on WhatsApp</a></div></article>
+<article class="card" data-cat="audio" data-name="wireless bluetooth earbuds"><div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=80" alt="Wireless earbuds" onerror="this.src='https://placehold.co/600x450/10243a/25d9e8?text=Wireless+Audio'"></div><div class="body"><div class="tag">Audio</div><h3>Wireless Earbuds</h3><div class="desc">Wireless audio options. Contact us to confirm current stock.</div><div class="price">Contact for price</div><a class="btn order" href="#">Ask on WhatsApp</a></div></article>
+</section>
+<div class="note"><strong>Please note:</strong> Product photos are illustrative examples, not guaranteed to be the exact design or model in stock. Prices and availability can change. The confirmed starting price shown here is for back covers only. Message us with your phone model to confirm before ordering.</div></main>
+<footer><div class="wrap">© <span id="year"></span> Hansa Mobile and Tech Accessories · <a href="https://wa.me/94712761202">WhatsApp: 071 276 1202</a></div></footer>
+<script>
+const wa='https://wa.me/94712761202?text=Hi%20Hansa%20Mobile%2C%20I%20want%20to%20ask%20about%20an%20accessory.';
+document.querySelectorAll('.order').forEach(a=>a.href=wa);
+let cat='all';const cards=[...document.querySelectorAll('.card')];
+function filter(){const q=document.getElementById('search').value.toLowerCase();cards.forEach(c=>c.style.display=((cat==='all'||c.dataset.cat===cat)&&(c.dataset.name+' '+c.innerText).toLowerCase().includes(q))?'':'none')}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.filter.active').classList.remove('active');b.classList.add('active');cat=b.dataset.cat;filter()}));
+document.getElementById('search').addEventListener('input',filter);document.getElementById('year').textContent=new Date().getFullYear();
+</script></body></html>
